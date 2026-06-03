@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0A0A0B"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="C-Suite OS"/>
+<title>C-Suite OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+:root{
+  --gold:#BA7517;--gold-l:#EF9F27;--gold-bg:rgba(239,159,39,0.1);--gold-dk:#633806;
+  --teal:#0F6E56;--teal-l:#1D9E75;
+  --green:#3B6D11;--red:#A32D2D;
+  --serif:'DM Serif Display',Georgia,serif;
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+  --bg:#0A0A0B;--bg2:#111113;--bg3:#18181C;--bg4:#222228;
+  --bdr:rgba(255,255,255,0.09);--bdr2:rgba(255,255,255,0.05);
+  --txt:#F0EDE8;--txt2:#8A8780;--txt3:#3A3836;
+}
+@keyframes r1{to{transform:rotate(360deg);}}
+@keyframes r2{to{transform:rotate(-360deg);}}
+@keyframes r3{to{transform:rotate(360deg);}}
+@keyframes r4{to{transform:rotate(-360deg);}}
+@keyframes pd{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--sans);overscroll-behavior:none;}
+body{display:flex;flex-direction:column;max-width:430px;margin:0 auto;overflow:hidden;height:100dvh;}
+.sb{flex-shrink:0;height:44px;background:var(--bg);display:flex;align-items:flex-end;padding:0 20px 6px;justify-content:space-between;}
+.sb-t{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--txt);}
+.sb-i{display:flex;gap:5px;align-items:center;}
+.sb-i i{font-size:13px;color:var(--txt2);}
+.hdr{flex-shrink:0;padding:10px 18px 11px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--bdr);}
+.logo{font-family:var(--serif);font-size:20px;color:var(--txt);}
+.ls{color:var(--gold-l);font-family:var(--mono);}
+.logo-s{font-family:var(--mono);font-size:8px;color:var(--txt3);letter-spacing:0.1em;margin-top:1px;}
+.ceo-b{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;padding:2px 9px;border:0.5px solid var(--gold);border-radius:2px;color:var(--gold-dk);background:var(--gold-bg);}
+.content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.content::-webkit-scrollbar{display:none;}
+.pad{padding:12px 13px 16px;display:flex;flex-direction:column;gap:10px;}
+.nav-a{flex-shrink:0;display:flex;border-top:0.5px solid var(--bdr);background:var(--bg2);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border:none;background:none;cursor:pointer;color:var(--txt3);font-family:var(--mono);font-size:7px;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.15s;}
+.nb i{font-size:19px;}
+.nb.on{color:var(--gold-l);}
+.nav-b{flex-shrink:0;padding:7px 13px 10px;background:var(--bg2);border-top:0.5px solid var(--bdr);}
+.bsc-b{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;border:0.5px solid var(--bdr);border-radius:10px;background:none;cursor:pointer;color:var(--txt3);transition:all 0.15s;}
+.bsc-b.on{border-color:var(--gold);color:var(--gold-dk);background:var(--gold-bg);}
+.bsc-b i{font-size:20px;}
+.bm{font-family:var(--serif);font-size:16px;}
+.bs{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.7;margin-top:1px;}
+.screen{display:none;flex-direction:column;gap:10px;}
+.screen.on{display:flex;}
+.card{background:var(--bg2);border-radius:14px;border:0.5px solid var(--bdr);padding:13px 14px;}
+.gl{font-family:var(--mono);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);}
+.ml{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--txt2);}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px;}
+.kpi-t{background:var(--bg3);border-radius:10px;border:0.5px solid var(--bdr2);padding:11px;cursor:pointer;transition:border-color 0.15s;}
+.kpi-t.on{border-color:var(--gold-l);background:var(--gold-bg);}
+.kpi-t.on .kt-l{color:var(--gold);}
+.kpi-t.on .kt-ic{color:var(--gold-l);}
+.kt-ic{font-size:20px;color:var(--txt3);margin-bottom:5px;}
+.kt-l{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:3px;}
+.kt-v{font-family:var(--serif);font-size:15px;color:var(--txt);}
+.kt-s{font-family:var(--mono);font-size:8px;color:var(--txt2);margin-top:2px;}
+/* ZONE */
+.z-rings{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.r-leg{display:flex;justify-content:center;gap:14px;}
+.rl{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:8px;color:var(--txt2);}
+.rl-d{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.z-ex{display:none;flex-direction:column;gap:8px;}
+.ex-tb{display:flex;align-items:center;justify-content:space-between;}
+.bk-b{font-family:var(--mono);font-size:9px;color:var(--txt2);background:none;border:0.5px solid var(--bdr);border-radius:6px;padding:4px 10px;cursor:pointer;}
+.bk-b:hover{border-color:var(--gold);color:var(--gold);}
+.m-tag{font-family:var(--mono);font-size:8px;color:var(--gold-dk);background:var(--gold-bg);border:0.5px solid rgba(239,159,39,0.3);padding:3px 8px;border-radius:20px;}
+.diag-wrap{display:flex;justify-content:center;align-items:flex-start;gap:8px;padding:4px 0;}
+.diag-wrap svg{max-height:200px;}
+.ex-nl{font-family:var(--serif);font-size:13px;color:var(--txt);text-align:center;}
+.diag-leg{display:flex;justify-content:center;gap:16px;}
+.dl{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8px;color:var(--txt2);}
+.dl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+/* PANELS */
+.panel{display:none;flex-direction:column;gap:10px;}
+.panel.on{display:flex;}
+.up-z{border:0.5px dashed rgba(255,255,255,0.15);border-radius:12px;padding:20px 16px;text-align:center;cursor:pointer;background:var(--bg3);}
+.up-z i{font-size:26px;color:var(--txt2);display:block;margin-bottom:6px;}
+.uz-t{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--txt2);}
+.uz-s{font-size:11px;color:var(--txt2);margin-top:3px;opacity:0.6;}
+.sv{border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:9px;}
+.sv-ok{background:rgba(59,109,17,0.12);border:0.5px solid rgba(59,109,17,0.4);}
+.sv-no{background:rgba(163,45,45,0.12);border:0.5px solid rgba(163,45,45,0.4);}
+.sv-i{font-size:18px;}
+.sv-ok .sv-i{color:#4A9B6F;}
+.sv-no .sv-i{color:#C0504A;}
+.sv-t{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;}
+.sv-ok .sv-t{color:#4A9B6F;}
+.sv-no .sv-t{color:#C0504A;}
+.sv-b{font-size:11px;margin-top:2px;}
+.sv-ok .sv-b{color:#4A9B6F;}
+.sv-no .sv-b{color:#C0504A;}
+.ph-r{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.ph-l{font-family:var(--mono);font-size:9px;color:var(--txt2);width:68px;flex-shrink:0;}
+.ph-t{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;}
+.ph-f{height:100%;border-radius:3px;}
+.fd{background:#27500A;}.fr{background:#0F6E56;}.fl{background:#5A5652;}
+.ph-v{font-family:var(--mono);font-size:10px;color:var(--txt);width:36px;text-align:right;flex-shrink:0;}
+.bn{font-family:var(--serif);font-size:40px;color:var(--txt);line-height:1;}
+.st2{display:flex;gap:8px;}
+.sb2{flex:1;background:var(--bg3);border-radius:10px;border:0.5px solid var(--bdr2);padding:12px;text-align:center;}
+.sn{font-family:var(--serif);font-size:28px;color:var(--gold-l);}
+.sl{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--txt2);margin-top:4px;}
+.br{display:flex;align-items:center;gap:7px;margin-bottom:7px;}
+.bl{font-family:var(--mono);font-size:9px;color:var(--txt2);width:36px;text-align:right;flex-shrink:0;}
+.bt{flex:1;height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;}
+.bf{height:100%;background:var(--gold-l);border-radius:2px;}
+.bv{font-family:var(--mono);font-size:10px;color:var(--txt);width:30px;text-align:right;flex-shrink:0;}
+.lb{display:flex;flex-direction:column;align-items:center;padding:22px 16px;gap:9px;text-align:center;}
+.li{width:46px;height:46px;border-radius:50%;background:var(--bg3);border:0.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;}
+.li i{font-size:22px;color:var(--txt2);}
+.lt{font-family:var(--serif);font-size:15px;color:var(--txt);}
+.ld{font-size:12px;color:var(--txt2);line-height:1.6;max-width:240px;}
+.lbg{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;padding:3px 11px;border-radius:2px;border:0.5px solid var(--gold);color:var(--gold);background:var(--gold-bg);}
+.et{display:flex;gap:6px;margin-bottom:10px;}
+.etb{flex:1;padding:8px 4px;font-family:var(--mono);font-size:8px;text-align:center;border-radius:10px;border:0.5px solid var(--bdr);background:var(--bg3);cursor:pointer;color:var(--txt2);letter-spacing:0.07em;text-transform:uppercase;}
+.etb i{display:block;font-size:18px;margin:0 auto 3px;}
+.etb.on{border-color:var(--gold);color:var(--gold);}
+.ex-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:0.5px solid var(--bdr2);cursor:pointer;border-radius:6px;transition:background 0.1s;}
+.ex-row:last-child{border-bottom:none;}
+.ex-row:hover{background:rgba(239,159,39,0.04);}
+.ex-n2{font-family:var(--mono);font-size:9px;color:var(--txt3);width:18px;flex-shrink:0;padding-top:2px;}
+.ex-in{flex:1;}
+.ex-nm{font-size:12px;font-weight:500;color:var(--txt);}
+.ex-mt{font-family:var(--mono);font-size:9px;color:var(--txt2);margin-top:2px;}
+.ex-tg{font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:20px;background:var(--gold-bg);color:var(--gold);border:0.5px solid rgba(239,159,39,0.3);flex-shrink:0;}
+.ex-ey{font-size:14px;color:var(--txt3);flex-shrink:0;padding-top:2px;}
+.rf-r{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--bdr2);}
+.rf-r:last-child{border-bottom:none;}
+.rf-d{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.rf-t{flex:1;font-family:var(--mono);font-size:9px;color:var(--txt2);}
+.rf-v{font-family:var(--mono);font-size:9px;font-weight:500;}
+.ah{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--bg2);border-radius:14px;border:0.5px solid var(--bdr);}
+.av{width:40px;height:40px;border-radius:50%;background:var(--gold-bg);border:0.5px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);font-size:11px;color:var(--gold);}
+.av-t{background:rgba(29,158,117,0.1);border-color:var(--teal-l);color:var(--teal-l);}
+.an{font-family:var(--serif);font-size:14px;color:var(--txt);}
+.ar{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin:2px 0;}
+.ar-t{color:var(--teal-l);}
+.ad{font-size:11px;color:var(--txt2);}
+.ld2{width:6px;height:6px;border-radius:50%;background:#4A9B6F;margin-left:auto;flex-shrink:0;animation:pd 2s infinite;}
+.cb{background:var(--bg2);border-radius:14px;border:0.5px solid var(--bdr);padding:13px;}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.chip{font-family:var(--mono);font-size:9px;padding:4px 9px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg3);color:var(--txt2);cursor:pointer;white-space:nowrap;transition:all 0.15s;}
+.chip:hover{border-color:var(--gold);color:var(--gold);}
+.msgs{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:2px 0 8px;}
+.msgs::-webkit-scrollbar{display:none;}
+.msg{max-width:88%;padding:9px 11px;border-radius:12px;font-size:12.5px;line-height:1.6;animation:fadeUp 0.2s ease;}
+.mu{background:var(--gold-bg);color:var(--gold-l);align-self:flex-end;border:0.5px solid rgba(239,159,39,0.35);border-bottom-right-radius:3px;}
+.ma{background:var(--bg3);color:var(--txt);align-self:flex-start;border:0.5px solid var(--bdr);border-bottom-left-radius:3px;}
+.mt{opacity:0.35;font-style:italic;font-size:10px;align-self:flex-start;font-family:var(--mono);}
+.ir{display:flex;gap:7px;padding-top:9px;border-top:0.5px solid var(--bdr);}
+.ti{flex:1;background:var(--bg3);border:0.5px solid var(--bdr);border-radius:10px;padding:9px 12px;font-size:12.5px;font-family:var(--sans);color:var(--txt);outline:none;}
+.ti::placeholder{color:var(--txt3);}
+.ti:focus{border-color:var(--gold);}
+.sb3{width:38px;height:38px;border-radius:10px;background:var(--gold-l);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb3 i{font-size:16px;color:var(--bg);}
+.rst{background:var(--bg2);border-radius:14px;border:0.5px solid var(--bdr);padding:13px 14px 8px;}
+.dh{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);padding:7px 0 5px;border-top:0.5px solid rgba(239,159,39,0.15);margin-top:3px;display:flex;align-items:center;gap:5px;}
+.dh:first-child{border-top:none;padding-top:0;}
+.dh::after{content:'';flex:1;height:0.5px;background:rgba(239,159,39,0.15);}
+.rr{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:0.5px solid var(--bdr2);}
+.rr:last-child{border-bottom:none;}
+.ra{width:28px;height:28px;border-radius:50%;background:var(--bg3);border:0.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);font-size:8px;color:var(--txt2);}
+.ra-g{border-color:var(--gold);color:var(--gold);}
+.ra-t{border-color:var(--teal-l);color:var(--teal-l);}
+.rn{font-size:12px;font-weight:500;color:var(--txt);}
+.rt{font-family:var(--mono);font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin:2px 0;}
+.rd{font-size:10px;color:var(--txt2);line-height:1.5;}
+.lb2{font-family:var(--mono);font-size:7px;padding:1px 5px;border-radius:20px;background:rgba(74,155,111,0.15);color:#4A9B6F;border:0.5px solid rgba(74,155,111,0.3);margin-left:4px;vertical-align:middle;}
+.div{height:0.5px;background:var(--bdr2);margin:8px 0;}
+</style>
+</head>
+<body>
+
+<div class="sb">
+  <span class="sb-t" id="clk">09:41</span>
+  <div class="sb-i"><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></div>
+</div>
+
+<div class="hdr">
+  <div>
+    <div class="logo">C<span class="ls">/</span>Suite OS</div>
+    <div class="logo-s">Personal Operating System</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span class="ceo-b">CEO · DIEGO</span>
+    <button onclick="openSettings()" style="background:none;border:none;cursor:pointer;padding:4px;" aria-label="Configuración">
+      <i class="ti ti-settings" style="font-size:18px;color:var(--txt2);"></i>
+    </button>
+  </div>
+</div>
+
+<!-- API KEY MODAL -->
+<div id="settings-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--bg2);border:0.5px solid var(--bdr);border-radius:16px;padding:24px;width:100%;max-width:360px;">
+    <div style="font-family:var(--serif);font-size:18px;color:var(--txt);margin-bottom:6px;">Configuración</div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--txt2);letter-spacing:0.08em;margin-bottom:20px;">Anthropic API Key requerida para análisis de sueño y agentes de IA</div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--txt2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">API Key</div>
+    <input id="api-key-input" type="password" placeholder="sk-ant-..." style="width:100%;background:var(--bg3);border:0.5px solid var(--bdr);border-radius:8px;padding:10px 12px;font-size:12px;font-family:var(--mono);color:var(--txt);outline:none;margin-bottom:8px;"/>
+    <div style="font-size:11px;color:var(--txt2);margin-bottom:16px;">Obtén tu llave en <span style="color:var(--gold);">console.anthropic.com</span> — se guarda solo en tu dispositivo.</div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="saveKey()" style="flex:1;padding:10px;background:var(--gold-l);border:none;border-radius:8px;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;color:var(--bg);">Guardar</button>
+      <button onclick="closeSettings()" style="padding:10px 16px;background:none;border:0.5px solid var(--bdr);border-radius:8px;font-family:var(--mono);font-size:10px;color:var(--txt2);cursor:pointer;">Cancelar</button>
+    </div>
+    <div id="key-status" style="font-family:var(--mono);font-size:9px;text-align:center;margin-top:10px;"></div>
+  </div>
+</div>
+
+<div class="content"><div class="pad">
+
+  <!-- BSC -->
+  <div class="screen on" id="s-bsc">
+    <div class="card">
+      <div class="gl">Balanced Scorecard</div>
+      <div class="kpi-grid">
+        <div class="kpi-t on" id="kt-vital" onclick="kpi('vital')"><div class="kt-ic"><i class="ti ti-moon"></i></div><div class="kt-l">Vitalidad</div><div class="kt-v">Sueño</div><div class="kt-s">Profundo · REM</div></div>
+        <div class="kpi-t" id="kt-rend" onclick="kpi('rend')"><div class="kt-ic"><i class="ti ti-body-scan"></i></div><div class="kt-l">Rendimiento</div><div class="kt-v">Composición</div><div class="kt-s">En validación</div></div>
+        <div class="kpi-t" id="kt-alim" onclick="kpi('alim')"><div class="kt-ic"><i class="ti ti-lock"></i></div><div class="kt-l">Alimentación</div><div class="kt-v">Plan del día</div><div class="kt-s">Nutriólogo req.</div></div>
+        <div class="kpi-t" id="kt-entr" onclick="kpi('entr')"><div class="kt-ic"><i class="ti ti-barbell"></i></div><div class="kt-l">Entrenamiento</div><div class="kt-v">Saladino CSO</div><div class="kt-s">Toca ejercicio →</div></div>
+      </div>
+    </div>
+
+    <!-- ZONE -->
+    <div class="card" id="zone-card">
+      <div class="z-rings" id="zone-rings">
+        <div class="gl" style="align-self:flex-start;margin-bottom:8px;">Anillos de rendimiento</div>
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 160 160" width="148" height="148" aria-hidden="true">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+            <circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+            <circle cx="80" cy="80" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="7"/>
+            <circle cx="80" cy="80" r="25" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"/>
+            <circle cx="80" cy="80" r="70" fill="none" stroke="#EF9F27" stroke-width="8" stroke-dasharray="345 440" stroke-linecap="round" style="transform-origin:80px 80px;animation:r1 9s linear infinite;"/>
+            <circle cx="80" cy="80" r="55" fill="none" stroke="#1D9E75" stroke-width="8" stroke-dasharray="272 345" stroke-linecap="round" style="transform-origin:80px 80px;animation:r2 13s linear infinite;"/>
+            <circle cx="80" cy="80" r="40" fill="none" stroke="#5A5652" stroke-width="7" stroke-dasharray="150 251" stroke-linecap="round" stroke-opacity="0.4" style="transform-origin:80px 80px;animation:r3 7s linear infinite;"/>
+            <circle cx="80" cy="80" r="25" fill="none" stroke="#BA7517" stroke-width="6" stroke-dasharray="105 157" stroke-linecap="round" style="transform-origin:80px 80px;animation:r4 11s linear infinite;"/>
+          </svg>
+          <div style="position:absolute;text-align:center;">
+            <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--txt2);">Sistema</div>
+            <div style="font-family:var(--serif);font-size:14px;color:var(--txt);margin-top:2px;">Activo</div>
+            <div style="width:6px;height:6px;border-radius:50%;background:#4A9B6F;margin:5px auto 0;animation:pd 2s infinite;"></div>
+          </div>
+        </div>
+        <div class="r-leg">
+          <div class="rl"><div class="rl-d" style="background:#EF9F27;"></div>Vitalidad</div>
+          <div class="rl"><div class="rl-d" style="background:#1D9E75;"></div>Entreno</div>
+          <div class="rl"><div class="rl-d" style="background:#5A5652;opacity:0.6;"></div>Rend.</div>
+          <div class="rl"><div class="rl-d" style="background:#BA7517;"></div>Sistema</div>
+        </div>
+      </div>
+
+      <!-- EXERCISE MUSCLE DIAGRAM -->
+      <div class="z-ex" id="zone-ex">
+        <div class="ex-tb">
+          <button class="bk-b" onclick="closeViz()">← Anillos</button>
+          <span class="m-tag" id="ez-tag"></span>
+        </div>
+        <div class="diag-wrap" id="ez-diag"></div>
+        <div class="ex-nl" id="ez-name"></div>
+        <div class="diag-leg">
+          <div class="dl"><div class="dl-dot" style="background:#EF9F27;"></div>Músculo primario</div>
+          <div class="dl"><div class="dl-dot" style="background:#1D9E75;"></div>Músculo secundario</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANELS -->
+    <div class="panel on" id="p-vital">
+      <div class="card">
+        <div class="gl" style="margin-bottom:11px;">Análisis de sueño · iWatch</div>
+        <div class="up-z" onclick="document.getElementById('sf').click()">
+          <i class="ti ti-device-watch-up"></i>
+          <div class="uz-t">Cargar captura del iWatch</div>
+          <div class="uz-s">PNG · JPG · HEIC — análisis ejecutivo instantáneo</div>
+        </div>
+        <input type="file" id="sf" accept="image/*" style="display:none" onchange="analyzeSleep(this)"/>
+      </div>
+      <div id="sleep-out" style="display:none;" class="card">
+        <div class="gl" style="margin-bottom:11px;">Reporte ejecutivo de sueño</div>
+        <div id="sleep-body"></div>
+      </div>
+      <div class="card">
+        <div class="ml" style="margin-bottom:9px;">Marco de referencia</div>
+        <div class="rf-r"><div class="rf-d" style="background:#27500A;"></div><div class="rf-t">Sueño profundo ≥ 60 min</div><div class="rf-v" style="color:#4A9B6F;">Reparador</div></div>
+        <div class="rf-r"><div class="rf-d" style="background:#A32D2D;"></div><div class="rf-t">Sueño profundo &lt; 60 min</div><div class="rf-v" style="color:#C0504A;">No reparador</div></div>
+        <div class="rf-r"><div class="rf-d" style="background:#0F6E56;"></div><div class="rf-t">REM óptimo ejecutivo</div><div class="rf-v" style="color:#1D9E75;">90–120 min</div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-rend">
+      <div class="card"><div class="gl" style="margin-bottom:0;">Composición corporal</div><div class="lb"><div class="li"><i class="ti ti-flask"></i></div><div class="lt">Módulo en validación</div><div class="ld">Requiere validación de profesional de salud certificado.</div><span class="lbg">Validación profesional requerida</span></div></div>
+      <div class="card"><div class="gl" style="margin-bottom:11px;">Resultado alfa · 90 días</div><div class="st2"><div class="sb2"><div class="sn">−12</div><div class="sl">kg totales</div></div><div class="sb2"><div class="sn" style="color:#1D9E75;">−7</div><div class="sl">años biológicos</div></div></div><div class="div"></div><div class="ml" style="margin-bottom:8px;">Trayectoria · sem 1–12</div><div class="br"><span class="bl">Sem 1</span><div class="bt"><div class="bf" style="width:18%"></div></div><span class="bv">96.2</span></div><div class="br"><span class="bl">Sem 4</span><div class="bt"><div class="bf" style="width:37%"></div></div><span class="bv">92.8</span></div><div class="br"><span class="bl">Sem 8</span><div class="bt"><div class="bf" style="width:60%"></div></div><span class="bv">88.1</span></div><div class="br"><span class="bl">Sem 12</span><div class="bt"><div class="bf" style="width:82%"></div></div><span class="bv">84.2</span></div></div>
+    </div>
+
+    <div class="panel" id="p-alim">
+      <div class="card"><div class="gl" style="margin-bottom:0;">Plan de alimentación</div><div class="lb"><div class="li"><i class="ti ti-lock"></i></div><div class="lt">Módulo bloqueado</div><div class="ld">Requiere nutriólogo deportivo certificado que valide los protocolos.</div><span class="lbg">Nutriólogo deportivo requerido</span></div></div>
+    </div>
+
+    <div class="panel" id="p-entr">
+      <div class="card">
+        <div class="gl" style="margin-bottom:11px;">Rutina del día · Don Saladino CSO</div>
+        <div class="et">
+          <button class="etb on" id="env-gym" onclick="setEnv('gym')"><i class="ti ti-building"></i>Gym</button>
+          <button class="etb" id="env-home" onclick="setEnv('home')"><i class="ti ti-home"></i>Depto</button>
+          <button class="etb" id="env-hotel" onclick="setEnv('hotel')"><i class="ti ti-bed"></i>Hotel</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="gl" id="wtype">Push · Fuerza</div>
+          <span class="ex-tg" id="wdur">45 min</span>
+        </div>
+        <div id="exlist"></div>
+        <div style="font-family:var(--mono);font-size:8px;color:var(--txt3);text-align:center;margin-top:9px;letter-spacing:0.06em;">Toca cualquier ejercicio para ver el diagrama muscular ↑</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COO -->
+  <div class="screen" id="s-coo">
+    <div class="ah"><div class="av">GS</div><div><div class="an">Gwynne Shotwell</div><div class="ar">COO · Bio-logística</div><div class="ad">Ingeniería de procesos · Sin fricción</div></div><div class="ld2"></div></div>
+    <div class="cb"><div class="chips"><button class="chip" onclick="chip('coo','Tengo 30 minutos entre juntas. ¿Qué ejecuto?')">30 min libres</button><button class="chip" onclick="chip('coo','Estoy en el aeropuerto. ¿Cómo mantengo el plan?')">Aeropuerto</button><button class="chip" onclick="chip('coo','Agenda colapsada. ¿Cómo priorizo hoy?')">Agenda caótica</button></div><div class="msgs" id="coo-msgs"><div class="msg ma">Shotwell en línea. Dame tu contexto operativo y recalculo el plan al instante. Cero fricción.</div></div><div class="ir"><input class="ti" id="coo-in" placeholder="Briefea tu situación..." onkeydown="if(event.key==='Enter')send('coo')"/><button class="sb3" onclick="send('coo')"><i class="ti ti-send"></i></button></div></div>
+  </div>
+
+  <!-- CHAIRMAN -->
+  <div class="screen" id="s-data">
+    <div class="ah"><div class="av av-t">DH</div><div><div class="an">Demis Hassabis</div><div class="ar ar-t">Chairman · Neurociencia</div><div class="ad">Sueño, cognición y rendimiento ejecutivo</div></div><div class="ld2"></div></div>
+    <div class="st2"><div class="sb2"><div class="sn">−12</div><div class="sl">kg · 90 días</div></div><div class="sb2"><div class="sn" style="color:#1D9E75;">−7</div><div class="sl">años biológicos</div></div></div>
+    <div class="cb"><div class="chips"><button class="chip" onclick="chip('data','¿Por qué tengo caídas de energía a las 3 pm?')">Picos de energía</button><button class="chip" onclick="chip('data','Dormí 6h con poco sueño profundo. ¿Impacto hoy?')">Analiza mi sueño</button></div><div class="msgs" id="data-msgs"><div class="msg ma">Hassabis conectado. Comparte tus métricas y las traduzco en inteligencia accionable.</div></div><div class="ir"><input class="ti" id="data-in" placeholder="Consulta al Chairman..." onkeydown="if(event.key==='Enter')send('data')"/><button class="sb3" onclick="send('data')"><i class="ti ti-send"></i></button></div></div>
+  </div>
+
+  <!-- CSO -->
+  <div class="screen" id="s-cso">
+    <div class="ah"><div class="av av-t">DS</div><div><div class="an">Don Saladino</div><div class="ar ar-t">CSO · Preparación física</div><div class="ad">Entrenamiento de precisión · Chasis ejecutivo</div></div><div class="ld2"></div></div>
+    <div class="cb"><div class="chips"><button class="chip" onclick="chip('cso','20 minutos disponibles. ¿Qué protocolo ejecuto?')">20 min urgente</button><button class="chip" onclick="chip('cso','Hotel sin equipo. ¿Cómo mantengo el protocolo?')">Sin equipo</button><button class="chip" onclick="chip('cso','Alto estrés esta semana. ¿Cómo protejo el SNC?')">Alto estrés</button></div><div class="msgs" id="cso-msgs"><div class="msg ma">Saladino en línea. Dime tu entorno y tiempo disponible.</div></div><div class="ir"><input class="ti" id="cso-in" placeholder="Consulta al CSO..." onkeydown="if(event.key==='Enter')send('cso')"/><button class="sb3" onclick="send('cso')"><i class="ti ti-send"></i></button></div></div>
+  </div>
+
+  <!-- BOARD -->
+  <div class="screen" id="s-board">
+    <div class="rst">
+      <div class="dh">I · Gobierno corporativo</div>
+      <div class="rr"><div class="ra">CS</div><div><div class="rn">Carlos Slim Helú</div><div class="rt">Vice Chairman</div><div class="rd">Austeridad, capital biológico y visión patrimonial.</div></div></div>
+      <div class="rr"><div class="ra">EG</div><div><div class="rn">Eugenio Garza Sada</div><div class="rt">CGO</div><div class="rd">Integridad operativa y liderazgo ético.</div></div></div>
+      <div class="dh">II · Motor operativo</div>
+      <div class="rr"><div class="ra ra-g">GS</div><div><div class="rn">Gwynne Shotwell<span class="lb2">live</span></div><div class="rt">COO</div><div class="rd">Bio-logística y eliminación de fricción operativa.</div></div></div>
+      <div class="rr"><div class="ra">RP</div><div><div class="rn">Ruth Porat</div><div class="rt">CFO</div><div class="rd">ROI del sueño y capital cognitivo.</div></div></div>
+      <div class="dh">III · Estrategia</div>
+      <div class="rr"><div class="ra">NH</div><div><div class="rn">Napoleón Hill</div><div class="rt">CCO</div><div class="rd">Arquitecto de mentalidad y propósito definido.</div></div></div>
+      <div class="rr"><div class="ra">TC</div><div><div class="rn">Tim Cook</div><div class="rt">CDO</div><div class="rd">Integración hardware-software. Deep Work.</div></div></div>
+      <div class="dh">IV · Rendimiento</div>
+      <div class="rr"><div class="ra ra-t">DH</div><div><div class="rn">Demis Hassabis<span class="lb2">live</span></div><div class="rt">Chairman</div><div class="rd">Neurociencia. Sueño REM y rendimiento cognitivo.</div></div></div>
+      <div class="rr"><div class="ra ra-t">DS</div><div><div class="rn">Don Saladino<span class="lb2">live</span></div><div class="rt">CSO</div><div class="rd">Chasis ejecutivo. Zona 2 y recuperación.</div></div></div>
+      <div class="dh">V · Fuerzas especiales</div>
+      <div class="rr"><div class="ra">OK</div><div><div class="rn">Omid Kordestani</div><div class="rt">VP Ventas</div><div class="rd">Cierre de contratos y ejecución táctica.</div></div></div>
+      <div class="rr"><div class="ra">JB</div><div><div class="rn">Jeff Blackburn</div><div class="rt">VP Expansión</div><div class="rd">Mapeo de territorios y nuevos mercados.</div></div></div>
+    </div>
+  </div>
+
+</div></div>
+
+<nav class="nav-a">
+  <button class="nb" id="nb-coo" onclick="go('coo')"><i class="ti ti-adjustments"></i>COO</button>
+  <button class="nb" id="nb-data" onclick="go('data')"><i class="ti ti-chart-bar"></i>Chairman</button>
+  <button class="nb" id="nb-cso" onclick="go('cso')"><i class="ti ti-heart"></i>CSO</button>
+  <button class="nb" id="nb-board" onclick="go('board')"><i class="ti ti-users"></i>Board</button>
+</nav>
+<div class="nav-b">
+  <button class="bsc-b on" id="nb-bsc" onclick="go('bsc')">
+    <i class="ti ti-layout-dashboard"></i>
+    <div><div class="bm">BSC</div><div class="bs">Balanced Scorecard</div></div>
+  </button>
+</div>
+
+<script>
+// CLOCK
+(function tick(){const n=new Date();const e=document.getElementById('clk');if(e)e.textContent=n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');setTimeout(tick,15000);})();
+
+// ── ANATOMICAL MUSCLE DIAGRAM ENGINE ─────────────────────────────
+// Human body as overlapping anatomical regions
+// Each region is an ellipse positioned to match actual muscle location
+// Primary = amber glow | Secondary = teal | Inactive = very subtle
+
+// ── EXERCISE IMAGE ENGINE ─────────────────────────────────
+const EX_EN={
+  'Press de banca inclinado':'barbell incline bench press',
+  'Press de hombros mancuernas':'dumbbell shoulder press',
+  'Fondos en paralelas':'chest dip',
+  'Extensión de tríceps cable':'cable pushdown',
+  'Plancha anterior':'plank',
+  'Flexiones diamante':'diamond push up',
+  'Sentadilla búlgara':'bulgarian split squat',
+  'Pike push-ups':'pike push up',
+  'Plancha lateral + rotación':'side plank',
+  'Burpees de precisión':'burpee',
+  'Flexiones inclinadas':'incline push up',
+  'Sentadillas isométricas':'wall sit',
+  'Mountain climbers':'mountain climber',
+  'Fondos en silla':'bench dip',
+};
+
+const EX_MUSCLES_INFO={
+  'Press de banca inclinado':{p:'Pectoral superior',s:'Tríceps · Deltoides'},
+  'Press de hombros mancuernas':{p:'Deltoides',s:'Tríceps · Trapecio'},
+  'Fondos en paralelas':{p:'Tríceps',s:'Pectoral inferior'},
+  'Extensión de tríceps cable':{p:'Tríceps largo',s:'Tríceps lateral'},
+  'Plancha anterior':{p:'Core · Abdominales',s:'Glúteos · Hombros'},
+  'Flexiones diamante':{p:'Tríceps',s:'Pectoral'},
+  'Sentadilla búlgara':{p:'Cuádriceps',s:'Glúteo mayor'},
+  'Pike push-ups':{p:'Deltoides',s:'Tríceps'},
+  'Plancha lateral + rotación':{p:'Oblicuos',s:'Hombro estabilizador'},
+  'Burpees de precisión':{p:'Cuerpo completo',s:'Cardio'},
+  'Flexiones inclinadas':{p:'Pectoral',s:'Tríceps'},
+  'Sentadillas isométricas':{p:'Cuádriceps',s:'Isquiotibiales'},
+  'Mountain climbers':{p:'Core · Flexores cadera',s:'Cuádriceps'},
+  'Fondos en silla':{p:'Tríceps',s:'Deltoides anterior'},
+};
+
+async function fetchExerciseDB(name){
+  try{
+    const q=encodeURIComponent(EX_EN[name]||name.toLowerCase());
+    const r=await fetch(`https://exercisedb.io/api/v1/exercises/name/${q}?limit=1`,{signal:AbortSignal.timeout(4000)});
+    if(!r.ok)return null;
+    const d=await r.json();
+    if(Array.isArray(d)&&d.length>0&&d[0].gifUrl)return{type:'gif',url:d[0].gifUrl};
+  }catch(e){}
+  return null;
+}
+
+async function fetchWger(name){
+  try{
+    const q=encodeURIComponent(EX_EN[name]||name.toLowerCase());
+    const r=await fetch(`https://wger.de/api/v2/exercise/search/?term=${q}&format=json&language=english`,{signal:AbortSignal.timeout(4000)});
+    const d=await r.json();
+    if(!d.suggestions||!d.suggestions.length)return null;
+    const baseId=d.suggestions[0].data.base_id;
+    const ir=await fetch(`https://wger.de/api/v2/exerciseimage/?format=json&exercise_base=${baseId}`,{signal:AbortSignal.timeout(4000)});
+    const id=await ir.json();
+    if(id.results&&id.results.length>0)return{type:'img',url:id.results[0].image};
+  }catch(e){}
+  return null;
+}
+
+function muscleBar(label,color,pct){
+  return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+    <div style="font-family:var(--mono);font-size:9px;color:var(--txt2);width:120px;flex-shrink:0;">${label}</div>
+    <div style="flex:1;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;">
+      <div style="width:${pct}%;height:100%;background:${color};border-radius:3px;"></div>
+    </div>
+  </div>`;
+}
+
+function buildCard(name, mediaHTML){
+  const m=EX_MUSCLES_INFO[name]||{p:'—',s:'—'};
+  return`<div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+    <div style="display:flex;justify-content:center;align-items:center;background:var(--bg3);border-radius:10px;overflow:hidden;min-height:180px;">${mediaHTML}</div>
+    <div>
+      <div style="font-family:var(--mono);font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#EF9F27;margin-bottom:6px;">Músculos trabajados</div>
+      ${muscleBar('Primario: '+m.p,'#EF9F27',90)}
+      ${muscleBar('Secundario: '+m.s,'#1D9E75',60)}
+    </div>
+  </div>`;
+}
+
+async function loadExerciseImage(name){
+  const viz=document.getElementById('ez-diag');
+  // Loading state
+  viz.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+    <div style="display:flex;justify-content:center;align-items:center;background:var(--bg3);border-radius:10px;min-height:180px;">
+      <div style="text-align:center;"><i class="ti ti-loader" style="font-size:28px;color:var(--txt3);display:block;margin-bottom:8px;"></i>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--txt3);letter-spacing:0.1em;">Cargando imagen...</div></div>
+    </div>
+  </div>`;
+  // Try sources in order
+  const result = await fetchExerciseDB(name) || await fetchWger(name);
+  if(result){
+    const mediaHTML = result.type==='gif'
+      ? `<img src="${result.url}" alt="${name}" style="width:100%;max-height:240px;object-fit:contain;">`
+      : `<img src="${result.url}" alt="${name}" style="width:100%;max-height:240px;object-fit:contain;">`;
+    viz.innerHTML=buildCard(name, mediaHTML);
+  } else {
+    // Clean info fallback (no ugly SVGs)
+    const m=EX_MUSCLES_INFO[name]||{p:'—',s:'—'};
+    viz.innerHTML=buildCard(name,`<div style="padding:24px;text-align:center;">
+      <i class="ti ti-barbell" style="font-size:48px;color:var(--txt3);display:block;margin-bottom:12px;"></i>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--txt2);letter-spacing:0.08em;line-height:1.8;">Sin conexión a internet<br/>o imagen no disponible</div>
+    </div>`);
+  }
+}
+const EXDB_MAP={
+  'Press de banca inclinado':'barbell incline bench press',
+  'Press de hombros mancuernas':'dumbbell shoulder press',
+  'Fondos en paralelas':'chest dip',
+  'Extensión de tríceps cable':'cable pushdown',
+  'Plancha anterior':'plank',
+  'Flexiones diamante':'diamond push-up',
+  'Sentadilla búlgara':'bulgarian split squat',
+  'Pike push-ups':'pike push-up',
+  'Plancha lateral + rotación':'side plank',
+  'Burpees de precisión':'burpee',
+  'Flexiones inclinadas':'incline push-up',
+  'Sentadillas isométricas':'wall sit',
+  'Mountain climbers':'mountain climber',
+  'Fondos en silla':'triceps dip',
+};
+
+const FORM_SVG={
+'Plancha anterior':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="112" x2="270" y2="112" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="246" cy="66" r="13" fill="var(--txt)"/>
+<line x1="233" y1="73" x2="218" y2="81" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="218" y1="81" x2="150" y2="81" stroke="var(--txt)" stroke-width="16" stroke-linecap="round"/>
+<line x1="196" y1="81" x2="148" y2="81" stroke="#EF9F27" stroke-width="12" stroke-linecap="round" opacity="0.95"/>
+<line x1="148" y1="81" x2="110" y2="81" stroke="var(--txt)" stroke-width="16" stroke-linecap="round"/>
+<line x1="126" y1="81" x2="104" y2="81" stroke="#1D9E75" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
+<line x1="218" y1="81" x2="182" y2="112" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="179" cy="112" rx="14" ry="5" fill="var(--txt)"/>
+<line x1="110" y1="81" x2="28" y2="104" stroke="var(--txt)" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="26" cy="104" rx="10" ry="5" fill="var(--txt)"/>
+<line x1="172" y1="64" x2="172" y2="48" stroke="#1D9E75" stroke-width="2.5"/><polygon points="167,50 177,50 172,42" fill="#1D9E75"/>
+<text x="140" y="156" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Cuerpo recto · Core tenso · Caderas sin hundir</text></svg>`,
+
+'Mountain climbers':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="112" x2="270" y2="112" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="238" cy="44" r="13" fill="var(--txt)"/>
+<line x1="225" y1="51" x2="212" y2="62" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="212" y1="62" x2="72" y2="82" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="155" y1="70" x2="108" y2="78" stroke="#EF9F27" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+<line x1="212" y1="62" x2="165" y2="112" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="163" cy="112" rx="10" ry="5" fill="var(--txt)"/>
+<line x1="72" y1="82" x2="108" y2="112" stroke="#EF9F27" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="110" cy="112" rx="11" ry="5" fill="#EF9F27"/>
+<line x1="72" y1="82" x2="20" y2="104" stroke="var(--txt)" stroke-width="12" stroke-linecap="round" opacity="0.45"/>
+<ellipse cx="18" cy="104" rx="9" ry="4" fill="var(--txt)" opacity="0.45"/>
+<line x1="90" y1="98" x2="78" y2="78" stroke="#1D9E75" stroke-width="2.5"/><polygon points="73,81 83,77 78,70" fill="#1D9E75"/>
+<text x="140" y="156" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Rodilla al pecho explosiva · Core activo · Caderas estables</text></svg>`,
+
+'Sentadillas isométricas':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="148" x2="270" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="228" y="12" width="16" height="136" rx="6" fill="rgba(255,255,255,0.07)"/>
+<circle cx="168" cy="26" r="13" fill="var(--txt)"/>
+<line x1="168" y1="39" x2="168" y2="62" stroke="var(--txt)" stroke-width="10" stroke-linecap="round"/>
+<line x1="168" y1="55" x2="228" y2="70" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="168" y1="62" x2="130" y2="148" stroke="#EF9F27" stroke-width="15" stroke-linecap="round"/>
+<line x1="168" y1="62" x2="206" y2="148" stroke="#EF9F27" stroke-width="15" stroke-linecap="round"/>
+<line x1="130" y1="116" x2="112" y2="148" stroke="#1D9E75" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+<line x1="206" y1="116" x2="224" y2="148" stroke="#1D9E75" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+<line x1="148" y1="108" x2="148" y2="86" stroke="#1D9E75" stroke-width="2.5"/><polygon points="143,88 153,88 148,80" fill="#1D9E75"/>
+<text x="140" y="162" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">90° rodillas · Espalda plana en pared · Respira profundo</text></svg>`,
+
+'Flexiones diamante':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="112" x2="270" y2="112" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="238" cy="36" r="13" fill="var(--txt)"/>
+<line x1="225" y1="43" x2="212" y2="55" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="212" y1="55" x2="68" y2="78" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="172" y1="63" x2="108" y2="75" stroke="#1D9E75" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+<line x1="192" y1="58" x2="142" y2="100" stroke="#EF9F27" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+<line x1="212" y1="55" x2="162" y2="112" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="160" cy="112" rx="11" ry="5" fill="var(--txt)"/>
+<line x1="160" y1="112" x2="148" y2="112" stroke="var(--txt)" stroke-width="9" stroke-linecap="round"/>
+<line x1="68" y1="78" x2="16" y2="100" stroke="var(--txt)" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="14" cy="100" rx="10" ry="4" fill="var(--txt)"/>
+<line x1="152" y1="56" x2="152" y2="36" stroke="#1D9E75" stroke-width="2.5"/><polygon points="147,38 157,38 152,30" fill="#1D9E75"/>
+<text x="140" y="156" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Manos juntas en diamante · Codos al frente · Baja controlado</text></svg>`,
+
+'Plancha lateral + rotación':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="112" x2="270" y2="112" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="230" cy="52" r="13" fill="var(--txt)"/>
+<line x1="217" y1="59" x2="204" y2="69" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="204" y1="69" x2="62" y2="92" stroke="#EF9F27" stroke-width="15" stroke-linecap="round" opacity="0.95"/>
+<line x1="204" y1="69" x2="144" y2="42" stroke="#1D9E75" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+<line x1="144" y1="42" x2="130" y2="24" stroke="#1D9E75" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+<ellipse cx="62" cy="100" rx="11" ry="5" fill="var(--txt)"/>
+<line x1="62" y1="92" x2="18" y2="108" stroke="var(--txt)" stroke-width="12" stroke-linecap="round"/>
+<path d="M 126 46 A 32 32 0 0 1 162 26" stroke="#1D9E75" stroke-width="2.5" fill="none"/><polygon points="158,21 167,28 159,33" fill="#1D9E75"/>
+<text x="140" y="156" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Cadera arriba · Rota el brazo superior · Oblicuos tensos</text></svg>`,
+
+'Burpees de precisión':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="148" x2="270" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="140" cy="16" r="13" fill="var(--txt)"/>
+<line x1="140" y1="29" x2="140" y2="76" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="42" x2="94" y2="18" stroke="#EF9F27" stroke-width="12" stroke-linecap="round"/>
+<line x1="140" y1="42" x2="186" y2="18" stroke="#EF9F27" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="90" cy="16" rx="9" ry="7" fill="#EF9F27"/>
+<ellipse cx="190" cy="16" rx="9" ry="7" fill="#EF9F27"/>
+<line x1="140" y1="76" x2="104" y2="148" stroke="#1D9E75" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+<line x1="140" y1="76" x2="176" y2="148" stroke="#1D9E75" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+<ellipse cx="104" cy="148" rx="10" ry="5" fill="#1D9E75"/><ellipse cx="176" cy="148" rx="10" ry="5" fill="#1D9E75"/>
+<line x1="140" y1="56" x2="140" y2="36" stroke="#1D9E75" stroke-width="2.5"/><polygon points="135,38 145,38 140,30" fill="#1D9E75"/>
+<text x="140" y="162" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Salto explosivo · Brazos arriba · Aterriza suave en punta de pies</text></svg>`,
+
+'Pike push-ups':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="132" x2="270" y2="132" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="140" cy="20" r="13" fill="var(--txt)"/>
+<line x1="140" y1="33" x2="102" y2="84" stroke="#EF9F27" stroke-width="15" stroke-linecap="round" opacity="0.95"/>
+<line x1="140" y1="33" x2="178" y2="84" stroke="#EF9F27" stroke-width="15" stroke-linecap="round" opacity="0.95"/>
+<line x1="102" y1="84" x2="58" y2="132" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="178" y1="84" x2="222" y2="132" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="102" y1="84" x2="56" y2="90" stroke="#1D9E75" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+<ellipse cx="54" cy="90" rx="11" ry="5" fill="#1D9E75" opacity="0.8"/>
+<line x1="178" y1="84" x2="224" y2="90" stroke="#1D9E75" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+<ellipse cx="226" cy="90" rx="11" ry="5" fill="#1D9E75" opacity="0.8"/>
+<line x1="140" y1="48" x2="140" y2="26" stroke="#1D9E75" stroke-width="2.5"/><polygon points="135,28 145,28 140,20" fill="#1D9E75"/>
+<text x="140" y="156" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Caderas altas · Baja la cabeza entre manos · Empuja arriba</text></svg>`,
+
+'Fondos en silla':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="148" x2="270" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="14" y="72" width="50" height="11" rx="5" fill="rgba(255,255,255,0.09)"/>
+<rect x="14" y="83" width="10" height="65" rx="4" fill="rgba(255,255,255,0.06)"/>
+<rect x="54" y="83" width="10" height="65" rx="4" fill="rgba(255,255,255,0.06)"/>
+<rect x="216" y="72" width="50" height="11" rx="5" fill="rgba(255,255,255,0.09)"/>
+<rect x="216" y="83" width="10" height="65" rx="4" fill="rgba(255,255,255,0.06)"/>
+<rect x="256" y="83" width="10" height="65" rx="4" fill="rgba(255,255,255,0.06)"/>
+<circle cx="140" cy="36" r="13" fill="var(--txt)"/>
+<line x1="140" y1="49" x2="140" y2="98" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="64" x2="56" y2="74" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="56" y1="74" x2="48" y2="104" stroke="#EF9F27" stroke-width="11" stroke-linecap="round"/>
+<line x1="140" y1="64" x2="224" y2="74" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="224" y1="74" x2="232" y2="104" stroke="#EF9F27" stroke-width="11" stroke-linecap="round"/>
+<line x1="140" y1="98" x2="112" y2="148" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="98" x2="168" y2="148" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="52" y1="86" x2="52" y2="66" stroke="#1D9E75" stroke-width="2.5"/><polygon points="47,68 57,68 52,60" fill="#1D9E75"/>
+<line x1="228" y1="86" x2="228" y2="66" stroke="#1D9E75" stroke-width="2.5"/><polygon points="223,68 233,68 228,60" fill="#1D9E75"/>
+<text x="140" y="162" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Codos atrás · Baja hasta 90° · No hundas los hombros</text></svg>`,
+
+'Press de banca inclinado':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="136" x2="270" y2="136" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<line x1="26" y1="132" x2="216" y2="76" stroke="rgba(255,255,255,0.09)" stroke-width="18" stroke-linecap="round"/>
+<rect x="20" y="126" width="12" height="42" rx="5" fill="rgba(255,255,255,0.07)"/>
+<circle cx="234" cy="55" r="13" fill="var(--txt)"/>
+<line x1="221" y1="62" x2="208" y2="71" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="208" y1="71" x2="82" y2="115" stroke="var(--txt)" stroke-width="16" stroke-linecap="round"/>
+<line x1="192" y1="77" x2="144" y2="95" stroke="#EF9F27" stroke-width="12" stroke-linecap="round" opacity="0.95"/>
+<line x1="190" y1="72" x2="158" y2="28" stroke="var(--txt)" stroke-width="12" stroke-linecap="round"/>
+<line x1="158" y1="28" x2="104" y2="28" stroke="var(--txt)" stroke-width="6" stroke-linecap="round"/>
+<circle cx="102" cy="28" r="9" fill="var(--txt)"/><circle cx="160" cy="28" r="9" fill="var(--txt)"/>
+<line x1="176" y1="67" x2="158" y2="34" stroke="#1D9E75" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<line x1="82" y1="115" x2="50" y2="122" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="50" y1="122" x2="34" y2="136" stroke="var(--txt)" stroke-width="12" stroke-linecap="round"/>
+<line x1="134" y1="26" x2="134" y2="8" stroke="#1D9E75" stroke-width="2.5"/><polygon points="129,10 139,10 134,2" fill="#1D9E75"/>
+<text x="140" y="158" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Baja la barra al pecho superior · Empuja verticalmente</text></svg>`,
+
+'Press de hombros mancuernas':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="152" x2="270" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<circle cx="140" cy="20" r="13" fill="var(--txt)"/>
+<line x1="140" y1="33" x2="140" y2="80" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="48" x2="84" y2="64" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="84" y1="64" x2="64" y2="26" stroke="#EF9F27" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="61" cy="23" rx="11" ry="8" fill="#EF9F27"/>
+<line x1="140" y1="48" x2="196" y2="64" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="196" y1="64" x2="216" y2="26" stroke="#EF9F27" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="219" cy="23" rx="11" ry="8" fill="#EF9F27"/>
+<line x1="84" y1="64" x2="70" y2="38" stroke="#1D9E75" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<line x1="196" y1="64" x2="210" y2="38" stroke="#1D9E75" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<line x1="140" y1="80" x2="110" y2="152" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="80" x2="170" y2="152" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="76" y1="47" x2="70" y2="28" stroke="#1D9E75" stroke-width="2.5"/><polygon points="65,30 75,30 70,22" fill="#1D9E75"/>
+<line x1="204" y1="47" x2="210" y2="28" stroke="#1D9E75" stroke-width="2.5"/><polygon points="205,30 215,30 210,22" fill="#1D9E75"/>
+<text x="140" y="165" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Muñecas neutras · Prensa hasta bloqueo · Controla la bajada</text></svg>`,
+
+'Fondos en paralelas':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="152" x2="270" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<line x1="48" y1="50" x2="48" y2="152" stroke="rgba(255,255,255,0.1)" stroke-width="11" stroke-linecap="round"/>
+<line x1="34" y1="50" x2="62" y2="50" stroke="rgba(255,255,255,0.1)" stroke-width="11" stroke-linecap="round"/>
+<line x1="232" y1="50" x2="232" y2="152" stroke="rgba(255,255,255,0.1)" stroke-width="11" stroke-linecap="round"/>
+<line x1="218" y1="50" x2="246" y2="50" stroke="rgba(255,255,255,0.1)" stroke-width="11" stroke-linecap="round"/>
+<circle cx="140" cy="18" r="13" fill="var(--txt)"/>
+<line x1="140" y1="31" x2="140" y2="76" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="48" x2="52" y2="55" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="52" y1="55" x2="48" y2="88" stroke="#EF9F27" stroke-width="11" stroke-linecap="round"/>
+<line x1="140" y1="48" x2="228" y2="55" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="228" y1="55" x2="232" y2="88" stroke="#EF9F27" stroke-width="11" stroke-linecap="round"/>
+<line x1="140" y1="60" x2="86" y2="65" stroke="#1D9E75" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+<line x1="140" y1="60" x2="194" y2="65" stroke="#1D9E75" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+<line x1="140" y1="76" x2="120" y2="118" stroke="var(--txt)" stroke-width="13" stroke-linecap="round"/>
+<line x1="140" y1="76" x2="160" y2="118" stroke="var(--txt)" stroke-width="13" stroke-linecap="round"/>
+<line x1="140" y1="64" x2="140" y2="44" stroke="#1D9E75" stroke-width="2.5"/><polygon points="135,46 145,46 140,38" fill="#1D9E75"/>
+<text x="140" y="165" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Codos atrás · Inclina levemente el tronco · Baja a 90°</text></svg>`,
+
+'Extensión de tríceps cable':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="152" x2="270" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="98" y="0" width="84" height="14" rx="5" fill="rgba(255,255,255,0.09)"/>
+<line x1="140" y1="14" x2="140" y2="54" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" stroke-dasharray="4,3"/>
+<circle cx="140" cy="20" r="13" fill="var(--txt)"/>
+<line x1="140" y1="33" x2="140" y2="80" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="140" y1="52" x2="110" y2="60" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="110" y1="60" x2="110" y2="108" stroke="#EF9F27" stroke-width="12" stroke-linecap="round"/>
+<line x1="140" y1="52" x2="170" y2="60" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="170" y1="60" x2="170" y2="108" stroke="#EF9F27" stroke-width="12" stroke-linecap="round"/>
+<line x1="140" y1="80" x2="114" y2="152" stroke="var(--txt)" stroke-width="13" stroke-linecap="round"/>
+<line x1="140" y1="80" x2="166" y2="152" stroke="var(--txt)" stroke-width="13" stroke-linecap="round"/>
+<line x1="110" y1="76" x2="110" y2="100" stroke="#1D9E75" stroke-width="2.5"/><polygon points="105,98 115,98 110,106" fill="#1D9E75"/>
+<line x1="170" y1="76" x2="170" y2="100" stroke="#1D9E75" stroke-width="2.5"/><polygon points="165,98 175,98 170,106" fill="#1D9E75"/>
+<text x="140" y="165" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Codos fijos al cuerpo · Extiende completo · Sin balancear</text></svg>`,
+
+'Sentadilla búlgara':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="148" x2="270" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="186" y="96" width="76" height="14" rx="6" fill="rgba(255,255,255,0.09)"/>
+<rect x="186" y="110" width="11" height="38" rx="4" fill="rgba(255,255,255,0.06)"/>
+<rect x="251" y="110" width="11" height="38" rx="4" fill="rgba(255,255,255,0.06)"/>
+<circle cx="126" cy="24" r="13" fill="var(--txt)"/>
+<line x1="126" y1="37" x2="126" y2="78" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<line x1="126" y1="54" x2="94" y2="62" stroke="var(--txt)" stroke-width="10" stroke-linecap="round"/>
+<line x1="126" y1="54" x2="158" y2="62" stroke="var(--txt)" stroke-width="10" stroke-linecap="round"/>
+<line x1="126" y1="78" x2="82" y2="148" stroke="#EF9F27" stroke-width="16" stroke-linecap="round"/>
+<line x1="82" y1="148" x2="58" y2="148" stroke="var(--txt)" stroke-width="12" stroke-linecap="round"/>
+<line x1="126" y1="78" x2="200" y2="96" stroke="#1D9E75" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+<line x1="200" y1="96" x2="215" y2="98" stroke="var(--txt)" stroke-width="11" stroke-linecap="round"/>
+<line x1="126" y1="60" x2="126" y2="80" stroke="#1D9E75" stroke-width="2.5"/><polygon points="121,78 131,78 126,86" fill="#1D9E75"/>
+<text x="140" y="162" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Rodilla delantera no pase el pie · Torso recto · Baja controlado</text></svg>`,
+
+'Flexiones inclinadas':`<svg viewBox="0 0 280 168" xmlns="http://www.w3.org/2000/svg">
+<line x1="10" y1="118" x2="270" y2="118" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="170" y="66" width="84" height="14" rx="6" fill="rgba(255,255,255,0.09)"/>
+<rect x="170" y="80" width="11" height="38" rx="4" fill="rgba(255,255,255,0.06)"/>
+<rect x="243" y="80" width="11" height="38" rx="4" fill="rgba(255,255,255,0.06)"/>
+<circle cx="228" cy="28" r="13" fill="var(--txt)"/>
+<line x1="215" y1="35" x2="202" y2="47" stroke="var(--txt)" stroke-width="8" stroke-linecap="round"/>
+<line x1="202" y1="47" x2="66" y2="80" stroke="var(--txt)" stroke-width="15" stroke-linecap="round"/>
+<line x1="176" y1="56" x2="116" y2="72" stroke="#EF9F27" stroke-width="11" stroke-linecap="round" opacity="0.95"/>
+<line x1="145" y1="60" x2="86" y2="75" stroke="#1D9E75" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+<line x1="202" y1="47" x2="176" y2="72" stroke="var(--txt)" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="174" cy="72" rx="12" ry="5" fill="var(--txt)"/>
+<line x1="66" y1="80" x2="14" y2="102" stroke="var(--txt)" stroke-width="14" stroke-linecap="round"/>
+<ellipse cx="12" cy="102" rx="10" ry="5" fill="var(--txt)"/>
+<line x1="160" y1="52" x2="157" y2="34" stroke="#1D9E75" stroke-width="2.5"/><polygon points="152,36 162,36 157,28" fill="#1D9E75"/>
+<text x="140" y="152" font-family="monospace" font-size="9" fill="#BA7517" text-anchor="middle" letter-spacing="0.5">Cuerpo recto · Baja el pecho · Empuja con control total</text></svg>`,
+};
+
+// Front view body structure (cx,cy,rx,ry) — 160x270 viewBox
+const FRONT = {
+  // Structural (always visible, form body shape)
+  head:    {s:'ellipse', cx:80, cy:22, rx:20, ry:22},
+  neck:    {s:'rect', x:73, y:42, w:14, h:14, rx:5},
+  torso:   {s:'rect', x:56, y:56, w:48, h:70, rx:8},
+  hips:    {s:'ellipse', cx:80, cy:134, rx:26, ry:13},
+  // Muscle groups
+  pec_l:   {cx:63, cy:78, rx:17, ry:13},
+  pec_r:   {cx:97, cy:78, rx:17, ry:13},
+  delt_l:  {cx:46, cy:63, rx:13, ry:11},
+  delt_r:  {cx:114,cy:63, rx:13, ry:11},
+  bic_l:   {cx:39, cy:86, rx:8,  ry:16},
+  bic_r:   {cx:121,cy:86, rx:8,  ry:16},
+  tri_l:   {cx:36, cy:96, rx:7,  ry:16},
+  tri_r:   {cx:124,cy:96, rx:7,  ry:16},
+  fore_l:  {cx:34, cy:118,rx:7,  ry:16},
+  fore_r:  {cx:126,cy:118,rx:7,  ry:16},
+  abs_u:   {cx:80, cy:96, rx:15, ry:9 },
+  abs_m:   {cx:80, cy:108,rx:15, ry:9 },
+  abs_l:   {cx:80, cy:120,rx:15, ry:8 },
+  obl_l:   {cx:57, cy:106,rx:11, ry:17},
+  obl_r:   {cx:103,cy:106,rx:11, ry:17},
+  hip_l:   {cx:66, cy:134,rx:14, ry:10},
+  hip_r:   {cx:94, cy:134,rx:14, ry:10},
+  quad_l:  {cx:64, cy:178,rx:17, ry:29},
+  quad_r:  {cx:96, cy:178,rx:17, ry:29},
+  knee_l:  {cx:64, cy:208,rx:12, ry:8 },
+  knee_r:  {cx:96, cy:208,rx:12, ry:8 },
+  calf_l:  {cx:63, cy:234,rx:11, ry:20},
+  calf_r:  {cx:97, cy:234,rx:11, ry:20},
+};
+
+// Back view body structure — x offset +170 for dual view, or centered
+const BACK = {
+  head:    {s:'ellipse', cx:80, cy:22, rx:20, ry:22},
+  neck:    {s:'rect', x:73, y:42, w:14, h:14, rx:5},
+  torso:   {s:'rect', x:56, y:56, w:48, h:70, rx:8},
+  hips:    {s:'ellipse', cx:80, cy:134, rx:26, ry:13},
+  trap_l:  {cx:63, cy:64, rx:17, ry:12},
+  trap_r:  {cx:97, cy:64, rx:17, ry:12},
+  rear_d_l:{cx:47, cy:66, rx:12, ry:10},
+  rear_d_r:{cx:113,cy:66, rx:12, ry:10},
+  lat_l:   {cx:52, cy:92, rx:14, ry:22},
+  lat_r:   {cx:108,cy:92, rx:14, ry:22},
+  lwr_l:   {cx:64, cy:112,rx:12, ry:14},
+  lwr_r:   {cx:96, cy:112,rx:12, ry:14},
+  tri_l:   {cx:36, cy:90, rx:8,  ry:18},
+  tri_r:   {cx:124,cy:90, rx:8,  ry:18},
+  glute_l: {cx:65, cy:148,rx:22, ry:18},
+  glute_r: {cx:95, cy:148,rx:22, ry:18},
+  ham_l:   {cx:65, cy:186,rx:16, ry:27},
+  ham_r:   {cx:95, cy:186,rx:16, ry:27},
+  calf_l:  {cx:63, cy:232,rx:11, ry:20},
+  calf_r:  {cx:97, cy:232,rx:11, ry:20},
+};
+
+// Exercise → muscle mapping
+// view: 'front' | 'back' | 'both'
+const EX = {
+  'Press de banca inclinado':       {view:'front', p:['pec_l','pec_r'],              s:['delt_l','delt_r','tri_l','tri_r']},
+  'Press de hombros mancuernas':    {view:'both',  p:['delt_l','delt_r'],            s:['trap_l','trap_r','tri_l','tri_r']},
+  'Fondos en paralelas':            {view:'front', p:['tri_l','tri_r'],              s:['pec_l','pec_r','delt_l','delt_r']},
+  'Extensión de tríceps cable':     {view:'front', p:['tri_l','tri_r'],              s:['fore_l','fore_r']},
+  'Plancha anterior':               {view:'front', p:['abs_u','abs_m','abs_l','obl_l','obl_r'], s:['delt_l','delt_r','glute_l','glute_r']},
+  'Flexiones diamante':             {view:'front', p:['tri_l','tri_r'],              s:['pec_l','pec_r']},
+  'Sentadilla búlgara':             {view:'both',  p:['quad_l','quad_r'],            s:['glute_l','glute_r','ham_l','ham_r']},
+  'Pike push-ups':                  {view:'back',  p:['delt_l','delt_r'],            s:['trap_l','trap_r','tri_l','tri_r']},
+  'Plancha lateral + rotación':     {view:'front', p:['obl_l','obl_r'],              s:['abs_u','abs_m','delt_l','delt_r']},
+  'Burpees de precisión':           {view:'both',  p:['quad_l','quad_r','pec_l','pec_r'], s:['glute_l','glute_r','delt_l','delt_r']},
+  'Flexiones inclinadas':           {view:'front', p:['pec_l','pec_r'],              s:['tri_l','tri_r','delt_l','delt_r']},
+  'Sentadillas isométricas':        {view:'front', p:['quad_l','quad_r'],            s:['ham_l','ham_r','glute_l','glute_r']},
+  'Mountain climbers':              {view:'front', p:['abs_u','abs_m','hip_l','hip_r'], s:['quad_l','quad_r','delt_l','delt_r']},
+  'Fondos en silla':                {view:'front', p:['tri_l','tri_r'],              s:['delt_l','delt_r','pec_l','pec_r']},
+};
+
+function ellipse(m,fill,op){
+  return `<ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" fill="${fill}" opacity="${op}"/>`;
+}
+function struct(m,fill){
+  if(m.s==='ellipse') return `<ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx}" ry="${m.ry}" fill="${fill}" opacity="0.9"/>`;
+  return `<rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="${m.rx||4}" fill="${fill}" opacity="0.9"/>`;
+}
+
+function buildView(view, primary, secondary, xOff){
+  const data = view === 'back' ? BACK : FRONT;
+  const P_set = new Set(primary);
+  const S_set = new Set(secondary);
+  const struct_keys = ['head','neck','torso','hips'];
+  let svg = '';
+  // Draw structural skeleton
+  svg += `<g transform="translate(${xOff},0)">`;
+  struct_keys.forEach(k => {
+    if(data[k]) svg += struct(data[k], 'rgba(255,255,255,0.08)');
+  });
+  // Draw muscle regions
+  Object.keys(data).forEach(k => {
+    if(struct_keys.includes(k)) return;
+    const m = data[k];
+    if(P_set.has(k)){
+      svg += ellipse(m, P, 0.92);
+      // Subtle outer glow ring
+      svg += `<ellipse cx="${m.cx}" cy="${m.cy}" rx="${m.rx+3}" ry="${m.ry+3}" fill="none" stroke="${P}" stroke-width="1.5" opacity="0.3"/>`;
+    } else if(S_set.has(k)){
+      svg += ellipse(m, S, 0.75);
+    } else {
+      svg += ellipse(m, 'rgba(255,255,255,0.04)', 1);
+    }
+  });
+  svg += '</g>';
+  return svg;
+}
+
+async function tryExDB(name){
+  try{
+    const q=encodeURIComponent(EXDB_MAP[name]||name.toLowerCase());
+    const r=await fetch(`https://exercisedb.io/api/v1/exercises/name/${q}?limit=1`,{signal:AbortSignal.timeout(4000)});
+    const d=await r.json();
+    if(Array.isArray(d)&&d.length>0&&d[0].gifUrl)return d[0].gifUrl;
+  }catch(e){}
+  return null;
+}
+
+function genDiagram(name){
+  return FORM_SVG[name]||`<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--txt2);">Diagrama no disponible</div>`;
+}
+
+function openViz(name, muscles){
+  document.getElementById('zone-card').style.display='';
+  document.getElementById('zone-rings').style.display='none';
+  const ze=document.getElementById('zone-ex');ze.style.display='flex';
+  document.getElementById('ez-name').textContent=name;
+  document.getElementById('ez-tag').textContent=muscles;
+  loadExerciseImage(name);
+}
+function closeViz(){
+  document.getElementById('zone-ex').style.display='none';
+  const anyPanel=document.querySelector('.panel.on');
+  if(anyPanel){
+    // Still inside a KPI panel — keep zone-card hidden (rings stay off)
+    document.getElementById('zone-card').style.display='none';
+  } else {
+    // Main BSC view — restore rings
+    document.getElementById('zone-rings').style.display='';
+  }
+}
+
+// ── WORKOUT DATA ───────────────────────────────────────────
+const WK={
+  gym:{t:'Push · Fuerza',d:'45 min',ex:[
+    {n:'Press de banca inclinado',m:'4×8–10 reps · 70% 1RM',b:'Compuesto',mu:'Pectoral superior · Tríceps'},
+    {n:'Press de hombros mancuernas',m:'3×10 reps · tempo 3-0-1',b:'Control',mu:'Deltoides · Tríceps'},
+    {n:'Fondos en paralelas',m:'3×12 reps · fallo controlado',b:'Aislamiento',mu:'Tríceps · Pectoral inferior'},
+    {n:'Extensión de tríceps cable',m:'3×15 reps · superset',b:'Finisher',mu:'Tríceps largo · Lateral'},
+    {n:'Plancha anterior',m:'3×45 seg · core activado',b:'Core',mu:'Core · Glúteos'},
+  ]},
+  home:{t:'Calistenia · Full Body',d:'35 min',ex:[
+    {n:'Flexiones diamante',m:'4×12 reps · pace controlado',b:'Push',mu:'Tríceps · Pectoral'},
+    {n:'Sentadilla búlgara',m:'3×10 reps por pierna',b:'Pierna',mu:'Cuádriceps · Glúteo mayor'},
+    {n:'Pike push-ups',m:'3×10 reps · hombro activado',b:'Hombro',mu:'Deltoides · Tríceps'},
+    {n:'Plancha lateral + rotación',m:'3×30 seg c/lado',b:'Core',mu:'Oblicuos · Core lateral'},
+    {n:'Burpees de precisión',m:'3×8 reps · alta intensidad',b:'Finisher',mu:'Cuerpo completo'},
+  ]},
+  hotel:{t:'Protocolo ejecutivo · Mínima fricción',d:'25 min',ex:[
+    {n:'Flexiones inclinadas',m:'3×15 reps',b:'Push',mu:'Pectoral · Tríceps'},
+    {n:'Sentadillas isométricas',m:'3×45 seg · pared de apoyo',b:'Pierna',mu:'Cuádriceps · Isquiotibiales'},
+    {n:'Mountain climbers',m:'3×20 reps · cardio integrado',b:'Cardio',mu:'Core · Flexores de cadera'},
+    {n:'Fondos en silla',m:'3×12 reps · trícep directo',b:'Trícep',mu:'Tríceps · Deltoides anterior'},
+  ]}
+};
+
+function setEnv(e){
+  document.querySelectorAll('.etb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('env-'+e).classList.add('on');
+  const w=WK[e];
+  document.getElementById('wtype').textContent=w.t;
+  document.getElementById('wdur').textContent=w.d;
+  document.getElementById('exlist').innerHTML=w.ex.map((x,i)=>`
+    <div class="ex-row" onclick="openViz('${x.n.replace(/'/g,"\\'")}','${x.mu}')" role="button" tabindex="0">
+      <span class="ex-n2">${String(i+1).padStart(2,'0')}</span>
+      <div class="ex-in"><div class="ex-nm">${x.n}</div><div class="ex-mt">${x.m}</div></div>
+      <span class="ex-tg">${x.b}</span>
+      <i class="ti ti-eye ex-ey" aria-hidden="true"></i>
+    </div>`).join('');
+}
+setEnv('gym');
+
+// ── NAVIGATION ─────────────────────────────────────────────
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  document.querySelectorAll('.nb,.bsc-b').forEach(b=>b.classList.remove('on'));
+  document.getElementById('nb-'+id).classList.add('on');
+  document.querySelector('.content').scrollTo(0,0);
+  if(id==='bsc'){
+    // Return to main BSC view: show rings, clear panels
+    document.querySelectorAll('.kpi-t').forEach(t=>t.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    document.getElementById('zone-card').style.display='';
+    closeViz();
+  }
+}
+function kpi(id){
+  const tile=document.getElementById('kt-'+id);
+  const wasActive=tile.classList.contains('on');
+  document.querySelectorAll('.kpi-t').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  if(wasActive){
+    // Toggle off — return to rings
+    document.getElementById('zone-card').style.display='';
+  } else {
+    // Open panel — hide rings
+    tile.classList.add('on');
+    document.getElementById('p-'+id).classList.add('on');
+    document.getElementById('zone-card').style.display='none';
+    closeViz();
+  }
+}
+
+// ── SLEEP ANALYSIS ─────────────────────────────────────────
+let API_KEY = localStorage.getItem('csuite_api_key') || '';
+
+function openSettings(){
+  document.getElementById('api-key-input').value = API_KEY;
+  document.getElementById('key-status').textContent = API_KEY ? '✓ Llave configurada' : '';
+  document.getElementById('key-status').style.color = '#4A9B6F';
+  document.getElementById('settings-modal').style.display='flex';
+}
+function closeSettings(){
+  document.getElementById('settings-modal').style.display='none';
+}
+function saveKey(){
+  const k = document.getElementById('api-key-input').value.trim();
+  if(!k.startsWith('sk-ant-')){
+    document.getElementById('key-status').textContent = 'Formato inválido. Debe iniciar con sk-ant-';
+    document.getElementById('key-status').style.color = '#C0504A';
+    return;
+  }
+  API_KEY = k;
+  localStorage.setItem('csuite_api_key', k);
+  document.getElementById('key-status').textContent = '✓ Guardada correctamente';
+  document.getElementById('key-status').style.color = '#4A9B6F';
+  setTimeout(closeSettings, 1200);
+}
+function getHeaders(){
+  return {
+    'Content-Type': 'application/json',
+    'x-api-key': API_KEY,
+    'anthropic-version': '2023-06-01',
+    'anthropic-dangerous-direct-browser-access': 'true'
+  };
+}
+
+function fmtMin(m){if(!m)return'—';const h=Math.floor(m/60),mn=Math.round(m%60);return h>0?`${h}h ${mn}min`:`${mn}min`;}
+
+async function analyzeSleep(input){
+  if(!API_KEY){ openSettings(); return; }
+  const file=input.files[0];if(!file)return;
+  const ua=document.querySelector('.up-z');
+  ua.innerHTML='<i class="ti ti-loader" style="font-size:22px;color:var(--txt2);display:block;margin-bottom:6px;"></i><div class="uz-t">Analizando datos de sueño...</div>';
+  try{
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);});
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:getHeaders(),body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:'Eres el sistema de análisis de sueño del C-Suite OS. Extrae datos del wearable. Reparador = profundo ≥ 60 min. Responde SOLO JSON sin backticks: {"total_min":X,"profundo_min":X,"rem_min":X,"ligero_min":X,"reparador":true,"insight":"frase ejecutiva breve"}',messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:file.type||'image/jpeg',data:b64}},{type:'text',text:'Extrae los datos de sueño.'}]}]})});
+    const d=await resp.json();
+    if(d.error){throw new Error(d.error.message);}
+    const p=JSON.parse(d.content.map(x=>x.text||'').join('').replace(/```json|```/g,'').trim());
+    const tot=Math.max(p.total_min||1,1);
+    const pct=v=>Math.min(100,Math.round((v/tot)*100));
+    document.getElementById('sleep-out').style.display='block';
+    document.getElementById('sleep-body').innerHTML=`
+      <div style="margin-bottom:12px;"><div class="ml" style="margin-bottom:4px;">Total de sueño</div><div class="bn">${fmtMin(p.total_min)}</div></div>
+      <div class="sv ${p.reparador?'sv-ok':'sv-no'}" style="margin-bottom:12px;"><i class="ti ${p.reparador?'ti-check':'ti-x'} sv-i"></i><div><div class="sv-t">${p.reparador?'Sueño reparador':'Sueño no reparador'}</div><div class="sv-b">${p.insight||''}</div></div></div>
+      <div class="ml" style="margin-bottom:9px;">Fases de sueño</div>
+      <div class="ph-r"><span class="ph-l">Profundo</span><div class="ph-t"><div class="ph-f fd" style="width:${pct(p.profundo_min)}%"></div></div><span class="ph-v">${fmtMin(p.profundo_min)}</span></div>
+      <div class="ph-r"><span class="ph-l">REM</span><div class="ph-t"><div class="ph-f fr" style="width:${pct(p.rem_min)}%"></div></div><span class="ph-v">${fmtMin(p.rem_min)}</span></div>
+      <div class="ph-r"><span class="ph-l">Ligero</span><div class="ph-t"><div class="ph-f fl" style="width:${pct(p.ligero_min)}%"></div></div><span class="ph-v">${fmtMin(p.ligero_min)}</span></div>`;
+    ua.innerHTML='<i class="ti ti-check" style="font-size:20px;color:#4A9B6F;display:block;margin-bottom:5px;"></i><div class="uz-t" style="color:#4A9B6F;">Análisis completado · Cargar nueva imagen</div>';
+  }catch(e){
+    ua.innerHTML='<i class="ti ti-device-watch-up" style="font-size:22px;color:var(--txt2);display:block;margin-bottom:6px;"></i><div class="uz-t">Cargar captura del iWatch</div><div class="uz-s" style="color:#C0504A;">'+( e.message||'Error · Reintentar')+'</div>';
+  }
+}
+
+// ── AI AGENTS ──────────────────────────────────────────────
+const SYS={
+  coo:'Eres Gwynne Shotwell, COO del C-Suite OS — sistema operativo del CEO Diego. Bio-Logística: sistematizas procesos, eliminas fricción, adaptas el plan a la agenda real. Eficiente, directa, sin juicio. Máximo 4 oraciones, lenguaje ejecutivo.',
+  data:'Eres Demis Hassabis, Chairman del C-Suite OS. Traduces datos de sueño y biometría en inteligencia accionable para el CEO Diego. Dato → interpretación → recomendación. Máximo 4 oraciones, precisión científica.',
+  cso:'Eres Don Saladino, CSO del C-Suite OS. Diseñas protocolos de entrenamiento de precisión para el CEO Diego que protegen el SNC y se adaptan al entorno. Coach de élite. Máximo 4 oraciones.'
+};
+const hist={coo:[],data:[],cso:[]};
+
+function addMsg(a,txt,t){const c=document.getElementById(a+'-msgs');const d=document.createElement('div');d.className='msg '+(t==='user'?'mu':t==='think'?'mt':'ma');d.textContent=txt;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+async function send(a){const inp=document.getElementById(a+'-in');const txt=inp.value.trim();if(!txt)return;inp.value='';addMsg(a,txt,'user');hist[a].push({role:'user',content:txt});const t=addMsg(a,'Procesando...','think');try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:SYS[a],messages:hist[a]})});const d=await r.json();const reply=d.content.map(x=>x.text||'').join('');t.remove();hist[a].push({role:'assistant',content:reply});addMsg(a,reply,'agent');}catch(e){t.remove();addMsg(a,'Error de conexión.','agent');}}
+function chip(a,txt){document.getElementById(a+'-in').value=txt;send(a);}
+</script>
+</body>
+</html>
